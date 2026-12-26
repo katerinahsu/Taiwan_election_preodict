@@ -1,0 +1,63 @@
+{
+  "year": 2028,
+  "train_years": [
+    2018,
+    2020,
+    2022,
+    2024
+  ],
+  "snapshot_year": 2026,
+  "baseline_year": 2024,
+  "national_baseline": 71.8759969860279,
+  "available": 7714,
+  "total": 7763,
+  "unavailable": 49,
+  "clipped": 0,
+  "weighted_estimate": 71.86688632315965,
+  "weighted_baseline": 71.90010557347821,
+  "assumptions": [
+    "2028 為一步前推情境；直接使用組員已儲存的 2026 RF-相對 Pipeline，沒有重新訓練。",
+    "原模型訓練年份為 2018、2020、2022、2024；2026 實績只用於更新 2028 輸入與驗證，不進入模型訓練。",
+    "2028 人口、教育比例與選舉人數暫以 2026 建模資料為代理，假設人口變化率為零。",
+    "前次投票率採 2026 實績；前次同類投票率採 2024 實績。",
+    "沿用原模型的相對水準設計，2028 加回前次同類選舉（2024）的建模樣本全國加權投票率。",
+    "缺少必要特徵或歷史投票率的村里不產生預測；未來政治事件、人口及行政區變動並未納入。"
+  ],
+  "backtest": {
+    "year": 2026,
+    "train_years": [
+      2018,
+      2020,
+      2022,
+      2024
+    ],
+    "snapshot_year": 2024,
+    "baseline_year": 2022,
+    "national_baseline": 60.96588024913827,
+    "available": 7727,
+    "total": 7727,
+    "unavailable": 0,
+    "clipped": 0,
+    "weighted_estimate": 61.07422474360147,
+    "weighted_baseline": 60.92152309093986,
+    "evaluated": 7714,
+    "mae": 4.874923824225734,
+    "rmse": 6.05139115523155,
+    "baseline_mae": 5.081865426497278
+  },
+  "method": "組員原始 RF-相對（直接載入既有 300 棵樹 Pipeline，未重新訓練）",
+  "model_source": "team_pretrained",
+  "model_file": "rf_best_model_2026.pkl",
+  "model_sha256": "bb7c8cbca4660de4600112687196bcb982313d03b1d2922e897333ad3eb87537",
+  "reproduction": {
+    "rows": 7763,
+    "max_abs_diff": 4.998908443099026e-05,
+    "official_eval": 7714
+  },
+  "version_warnings": [
+    [
+      "1.8.0",
+      "1.9.1"
+    ]
+  ]
+}

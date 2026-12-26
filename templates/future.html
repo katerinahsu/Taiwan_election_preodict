@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2028 選舉情境預測｜台灣村里投票率研究</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<script defer src="/plotly.js"></script><script defer src="/static/js/future.js"></script>
+<style>
+.nav a{text-decoration:none}.scenario-note{border-left:4px solid #d49b52;padding:12px 16px;background:#fff8ee;color:#634d30;border-radius:6px;font-size:14px;margin-bottom:20px}.methods-list{margin:10px 0 0;padding-left:22px;color:#486361}.methods-list li{padding:4px 0}.forecast-value{font-size:34px;color:#176d68;font-weight:750}.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;padding-top:12px}.facts article{padding:12px 14px;border:1px solid #dee7e5;border-radius:8px}.facts small{display:block;color:#617371}.facts strong{font-size:19px}.status-text{color:#617371}
+</style>
+</head>
+<body>
+<header class="header"><div class="brand"><span class="brand-mark" aria-hidden="true">▥</span><div><strong>台灣村里投票率研究</strong><small>人工智慧概論 · A11</small></div></div><span class="header-right">2016—2026 ｜ 2028 情境估計</span></header>
+<div class="shell">
+<nav class="nav" aria-label="網站導覽">
+    <a class="nav-item" href="/?page=overview">研究總覽</a>
+    <a class="nav-item" href="/?page=trends">歷史投票率</a>
+    <a class="nav-item" href="/?page=clusters">K-means 分群</a>
+    <a class="nav-item" href="/?page=models">模型比較</a>
+    <a class="nav-item" href="/?page=village">村里查詢</a>
+    <a class="nav-item active" href="/future" aria-current="page">未來選舉預測</a>
+</nav>
+<main><div class="page">
+<div class="page-title"><h1>2028 總統選舉投票率預測</h1><p>直接載入組員原始 RF-相對模型（2018–2024 訓練），使用 2026 實績更新輸入，對 2028 進行情境推論。</p></div>
+<div class="scenario-note">這是基於固定人口、教育與選舉人數假設的模型估計，並非官方數字或已發生的結果。2028 年的選舉與人口實績尚未納入，也不預測個人投票行為。</div>
+<div id="future-error" class="error" role="alert" hidden></div>
+<div id="future-content" hidden>
+<div id="future-metrics" class="metrics"></div>
+<article class="panel"><h2>歷史全國投票率與 2028 情境估計</h2><p class="hint">2028 數值限於可預測村里，使用 2026 選舉人數代理加權；與全國歷史實績的涵蓋範圍不同。</p><div class="chart tall" id="future-chart"></div></article>
+<article class="panel"><h2>選擇村里</h2><p class="hint">查詢現有研究樣本的假設情境估計；未符合條件的村里不補造預測。</p>
+<div class="filters"><label>縣市<select id="f-county"><option value="">請選擇</option></select></label><label>鄉鎮市區<select id="f-district" disabled><option value="">請先選縣市</option></select></label><label>村里<select id="f-village" disabled><option value="">請先選行政區</option></select></label></div>
+<div id="f-empty" class="status-text">請選擇村里查看結果。</div>
+<div id="f-result" hidden><h2 id="f-title"></h2><div class="forecast-value" id="f-value"></div><p id="f-status" class="hint"></p><div id="f-facts" class="facts"></div></div>
+</article>
+<article class="panel"><h2>2026 情境回測</h2><p class="hint">直接使用組員既有 2026 模型，將 2024 人口教育結構當作 2026 代理，完成後才對照 2026 實績；不重新訓練。這是不同於原組員成績的補充情境測試，並不保證 2028 的誤差相同。</p><div id="f-backtest" class="facts"></div><div class="chart" id="backtest-chart"></div></article>
+<article class="panel"><h2>預測假設與限制</h2><p id="forecast-method" class="hint"></p><p id="f-reproduce" class="hint"></p><ul id="f-assumptions" class="methods-list"></ul></article>
+</div>
+</div><footer>僅供 A11 組學術研究，不用於選民鎖定或政治動員。未使用未來實際資料；結果不代表個人投票意願。</footer></main>
+</div></body></html>

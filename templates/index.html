@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>台灣村里選舉投票率型態分析與預測</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script defer src="/plotly.js"></script>
+  <script defer src="/static/js/main.js"></script>
+</head>
+<body>
+<header class="header">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">▥</span><div><strong>台灣村里投票率研究</strong><small>人工智慧概論 · A11</small></div></div>
+    <span class="header-right">2016—2026 ｜ 學術研究</span>
+</header>
+<div class="shell">
+  <nav class="nav" aria-label="網站導覽">
+    <button class="nav-item active" data-page="overview">研究總覽</button>
+    <button class="nav-item" data-page="trends">歷史投票率</button>
+    <button class="nav-item" data-page="clusters">K-means 分群</button>
+    <button class="nav-item" data-page="models">模型比較</button>
+    <button class="nav-item" data-page="village">村里查詢</button>
+    <a class="nav-item" href="/future" style="text-decoration:none">未來選舉預測</a>
+  </nav>
+  <main>
+    <div id="error" class="error" role="alert" hidden></div>
+    <section id="overview" class="page">
+      <div class="intro"><div><p class="eyebrow">Taiwan Turnout Study</p><h1>台灣村里選舉投票率<br>型態分析與預測</h1><p>從歷史選舉、人口結構與教育特徵，探索不同村里的投票率變化，並比較機器學習模型的預測表現。</p></div><button class="primary" data-jump="village">開始村里查詢 →</button></div>
+      <div class="metrics" id="overview-metrics"></div>
+      <div class="grid two"><article class="panel"><h2>全國投票率走勢</h2><p class="hint">加總投票數 ÷ 加總選舉人數；含 2022 嘉義市重行選舉。</p><div id="national-chart" class="chart"></div></article><article class="panel"><h2>村里投票率型態</h2><p class="hint">2016–2024 歷史分群；未分群不強制分類。</p><div id="overview-cluster" class="chart"></div></article></div>
+      <article class="panel"><h2>資料品質檢核</h2><p class="hint">合併前後樣本數及人口、教育資料配對率。</p><div id="quality-table" class="table-wrap"></div></article>
+    </section>
+    <section id="trends" class="page" hidden>
+      <div class="page-title"><h1>歷史投票率</h1><p>比較總統與地方選舉的地區投票率。</p></div>
+      <div class="filters"><label>縣市<select id="trend-county"><option value="">全國</option></select></label><label>鄉鎮市區<select id="trend-district"><option value="">全部行政區</option></select></label></div>
+      <article class="panel"><h2>歷年投票率趨勢</h2><p class="hint">依選舉人數加權；2026 為選後實際投票率。</p><div class="chart tall" id="trend-chart"></div></article>
+      <article class="panel"><h2>各年度資料</h2><div id="trend-table" class="table-wrap"></div></article>
+    </section>
+    <section id="clusters" class="page" hidden>
+      <div class="page-title"><h1>K-means 投票率型態分析</h1><p>比較不同投票率型態的村里人口及教育特徵。</p></div>
+      <div id="cluster-metrics" class="metrics"></div>
+      <div class="grid two"><article class="panel"><h2>群中心曲線</h2><p class="hint">2016–2024；各群內村里投票率算術平均。</p><div class="chart" id="cluster-curves"></div></article><article class="panel"><h2>群間人口及教育特徵</h2><p class="hint">以 2024 村里特徵平均比例比較（非個人投票行為）。</p><div class="chart" id="cluster-features"></div></article></div>
+      <article class="panel"><h2>群組統計</h2><div id="cluster-table" class="table-wrap"></div></article>
+      <article class="panel"><h2>各縣市分群組成</h2><p class="hint">只包含已分群村里。</p><div class="chart tall" id="cluster-county"></div></article>
+    </section>
+    <section id="models" class="page" hidden>
+      <div class="page-title"><h1>機器學習模型比較</h1><p>以共同評估樣本檢視歷史基準、Linear Regression 與 Random Forest。</p></div>
+      <div class="filters"><label>評估年份<select id="model-year"><option value="2022">2022 驗證</option><option value="2024" selected>2024 獨立測試</option><option value="2026">2026 選後驗證</option></select></label><label>檢視模型<select id="model-name"></select></label></div>
+      <div class="metrics" id="model-metrics"></div>
+      <article class="panel"><h2>MAE 模型比較</h2><p class="hint">單位：百分點。LR-相對為原報告的補充分析，非主要模型。</p><div class="chart tall" id="mae-chart"></div></article>
+      <div class="grid two"><article class="panel"><h2>預測值與實際值</h2><p class="hint">點落於對角線上代表完全準確。</p><div id="scatter-chart" class="chart"></div></article><article class="panel"><h2>殘差分布</h2><p class="hint">模型預測 − 實際值；只包含納入評估的村里。</p><div id="residual-chart" class="chart"></div></article></div>
+      <article class="panel"><h2>特徵分析</h2><p class="hint" id="importance-note"></p><div id="importance-chart" class="chart tall"></div></article>
+      <article class="panel"><h2>縣市 MAE 比較</h2><div id="county-chart" class="chart tall"></div></article>
+      <article class="panel"><h2>完整模型成績表</h2><div id="metrics-table" class="table-wrap"></div></article>
+    </section>
+    <section id="village" class="page" hidden>
+      <div class="page-title"><h1>村里查詢與預測成果</h1><p>選擇縣市、行政區與村里後，查看研究資料與既有模型預測結果。</p></div>
+      <div class="filters"><label>縣市<select id="v-county"><option value="">請選擇</option></select></label><label>鄉鎮市區<select id="v-district" disabled><option value="">請先選縣市</option></select></label><label>村里<select id="v-name" disabled><option value="">請先選行政區</option></select></label></div>
+      <article class="panel empty" id="v-empty"><h2>請選擇一個村里</h2><p>查詢歷年投票率、分群結果及 2022、2024、2026 的既有預測值。</p></article>
+      <div id="v-results" hidden>
+        <div class="profile-head"><h2 id="v-title"></h2><span id="v-group" class="tag"></span></div>
+        <div id="v-metrics" class="metrics"></div>
+        <div class="grid two"><article class="panel"><h2>歷年投票率</h2><div class="chart" id="v-history"></div></article><article class="panel"><h2>人口與教育特徵</h2><p id="v-feature-note" class="hint"></p><div id="v-feature-list" class="feature-list"></div></article></div>
+        <article class="panel"><h2>預測與實際值比較</h2><p class="hint">以既有 CSV 讀取模型輸出，並非即時重新訓練或重新推論。</p><div class="chart" id="v-compare"></div><label class="inline-label">查看年度<select id="v-pred-year"></select></label><p class="hint" id="v-eval"></p><div class="table-wrap" id="v-pred-table"></div></article>
+      </div>
+    </section>
+    <footer>資料來源：中央選舉委員會、內政部戶政司及 A11 組整理成果。僅供學術分析，不用於選民鎖定或政治動員；村里資料不代表個人投票行為。</footer>
+  </main>
+</div>
+</body>
+</html>
