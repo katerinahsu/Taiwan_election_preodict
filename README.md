@@ -58,7 +58,6 @@ https://taiwan-election-preodict.onrender.com/future
 本專題分為資料處理、機器學習分析、成果整合與網站部署四個階段。
 
 ```mermaid
-```mermaid
 flowchart TD
     A["選舉、人口<br/>與教育資料"] --> B["資料清理<br/>村里鍵統一"]
 
