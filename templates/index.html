@@ -45,9 +45,9 @@
     </section>
     <section id="models" class="page" hidden>
       <div class="page-title"><h1>機器學習模型比較</h1><p>以共同評估樣本檢視歷史基準、Linear Regression 與 Random Forest。</p></div>
-      <div class="filters"><label>評估年份<select id="model-year"><option value="2022">2022 驗證</option><option value="2024" selected>2024 獨立測試</option><option value="2026">2026 選後驗證</option></select></label><label>檢視模型<select id="model-name"></select></label></div>
+      <div class="filters"><label>評估年份<select id="model-year"><option value="2022">2022 驗證</option><option value="2024" selected>2024 年度測試</option><option value="2026">2026 選後驗證</option></select></label><label>檢視模型<select id="model-name"></select></label></div>
       <div class="metrics" id="model-metrics"></div>
-      <article class="panel"><h2>MAE 模型比較</h2><p class="hint">單位：百分點。LR-相對為原報告的補充分析，非主要模型。</p><div class="chart tall" id="mae-chart"></div></article>
+      <article class="panel"><h2>MAE 模型比較</h2><p class="hint">單位：百分點。LR-相對為探索性模型；RF-相對的 2024 年結果採探索性評估，不代表已完成獨立驗證。</p><div class="chart tall" id="mae-chart"></div></article>
       <div class="grid two"><article class="panel"><h2>預測值與實際值</h2><p class="hint">點落於對角線上代表完全準確。</p><div id="scatter-chart" class="chart"></div></article><article class="panel"><h2>殘差分布</h2><p class="hint">模型預測 − 實際值；只包含納入評估的村里。</p><div id="residual-chart" class="chart"></div></article></div>
       <article class="panel"><h2>特徵分析</h2><p class="hint" id="importance-note"></p><div id="importance-chart" class="chart tall"></div></article>
       <article class="panel"><h2>縣市 MAE 比較</h2><div id="county-chart" class="chart tall"></div></article>
