@@ -58,21 +58,27 @@ https://taiwan-election-preodict.onrender.com/future
 本專題分為資料處理、機器學習分析、成果整合與網站部署四個階段。
 
 ```mermaid
+```mermaid
 flowchart TD
-    A[選舉、人口與教育資料] --> B[資料清理與村里鍵統一]
-    B --> C[Linear Regression]
-    B --> D[K-means 分群]
-    B --> E[Random Forest]
-    C --> F[研究成果整合]
+    A["選舉、人口<br/>與教育資料"] --> B["資料清理<br/>村里鍵統一"]
+
+    B --> C["Linear<br/>Regression"]
+    B --> D["K-means<br/>分群分析"]
+    B --> E["Random<br/>Forest"]
+
+    C --> F["研究成果整合"]
     D --> F
     E --> F
-    F --> G[標準化 CSV]
-    G --> H[既有模型的 2028 年情境估計]
-    G --> I[Flask 後端與資料 API]
+
+    F --> G["標準化<br/>CSV 資料"]
+
+    G --> H["既有模型推論<br/>2028 年情境估計"]
+    G --> I["Flask 後端<br/>資料 API"]
     H --> I
-    I --> J[HTML、CSS、JavaScript]
-    J --> K[Plotly 互動式圖表]
-    K --> L[GitHub 與 Render 部署]
+
+    I --> J["HTML、CSS<br/>JavaScript"]
+    J --> K["Plotly<br/>互動式圖表"]
+    K --> L["GitHub 版本管理<br/>Render 雲端部署"]
 ```
 
 ### 主要研究程式與檔案
